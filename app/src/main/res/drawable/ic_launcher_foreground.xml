@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saqr: a falcon's head (adaptive icon foreground, 72dp safe zone centred) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFF6E6" android:pathData="M33,110C30.5,82 33,52 46.5,35.5C54.5,30 64.5,30 70.5,34.5C75.5,38.5 78.5,43.5 77.5,50.5C76.2,47.6 73.4,45.9 70.2,45.9L66.4,48.2C64.2,52.4 62.4,56.6 62.6,62.4C62.9,72 67.5,88 76,110Z" />
+    <path android:fillColor="#FF2E3A4F" android:pathData="M46.5,35.5C54.5,30 64.5,30 70.5,34.5L68.6,37.2C63.6,34.6 57.2,34.6 53.2,37.6C48.4,41.2 46.6,47.6 47.4,55.6C43.4,50.2 41.6,41.2 46.5,35.5Z" />
+    <path android:fillColor="#FF2E3A4F" android:pathData="M56.2,43.6C55.2,49.6 56.4,54.8 59.8,58.4C61.2,53.2 61.4,48.2 60.6,43.6Z" />
+    <path android:fillColor="#FF3B3430" android:pathData="M68.6,34.9C74.4,37.9 78.4,43.4 77.5,50.5C76.2,47.6 73.4,45.9 70.2,45.9L66.4,48.2C66.8,43.6 67.4,38.8 68.6,34.9Z" />
+    <path android:fillColor="#FFF2B93B" android:pathData="M66.6,36.2C68.2,36.4 69.4,37.4 69.8,38.9C68.9,40.8 67.4,41.6 65.8,41.4C65.6,39.6 65.9,37.6 66.6,36.2Z" />
+    <path android:fillColor="#FFF2B93B" android:pathData="M60.4,40.6m-5.2,0a5.2,5.2 0,1 1,10.4 0a5.2,5.2 0,1 1,-10.4 0" />
+    <path android:fillColor="#FF1E1612" android:pathData="M60.4,40.6m-3.7,0a3.7,3.7 0,1 1,7.4 0a3.7,3.7 0,1 1,-7.4 0" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M61.6,39.2m-1.15,0a1.15,1.15 0,1 1,2.3 0a1.15,1.15 0,1 1,-2.3 0" />
+</vector>

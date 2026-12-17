@@ -1,0 +1,123 @@
+name: Build Saqr
+
+# Builds صقر (Saqr), a renamed copy of Buddy (github.com/ghorbelhamdi/buddy-android, Apache-2.0).
+# Every push to main builds the APK (unsigned unless the SAQR_SIGNING_KEY secret is set);
+# a v* tag builds the signed saqr.apk and attaches it to a GitHub release, which the app updates itself from.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # the release on tags, and the build-logs branch
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: 27.2.12479018
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true # proot and libandroid-shmem (third_party/)
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      # proot, talloc, libandroid-shmem and the pty helper, from source with a fixed NDK
+      - name: Build native libraries
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
+          set -o pipefail
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" native/build.sh 2>&1 | tee "$RUNNER_TEMP/logs/1-native.txt"
+
+      # The secret holds "password:keystore-in-base64". Without it the APK is unsigned (a build check only).
+      - name: Signing key
+        env:
+          SIGNING: ${{ secrets.SAQR_SIGNING_KEY }}
+        if: env.SIGNING != ''
+        run: |
+          s=$(printf '%s' "$SIGNING" | tr -d ' \r\n\t')
+          pw=${s%%:*}
+          echo "::add-mask::$pw"
+          printf '%s' "${s#*:}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks"
+            echo "BUDDY_KEYSTORE_PASSWORD=$pw"
+            echo "BUDDY_KEY_ALIAS=saqr"
+          } >> "$GITHUB_ENV"
+
+      # the on-phone model engine (Qwen4), as in Buddy's GitHub APK
+      - name: Build the on-phone engine
+        run: |
+          set -o pipefail
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" tools/engine_for_gradle.sh 2>&1 | tee "$RUNNER_TEMP/logs/2-engine.txt"
+
+      - name: Build the APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleGithubRelease 2>&1 | tee "$RUNNER_TEMP/logs/3-gradle.txt"
+
+      - name: Collect APK
+        id: collect
+        run: |
+          mkdir -p dist
+          apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
+          unzip -l "$apk" | grep -q libbuddyengine.so
+          if [[ -n "${BUDDY_KEYSTORE:-}" ]]; then
+            cp "$apk" dist/saqr.apk
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            cp "$apk" dist/saqr-unsigned.apk
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          ls -l dist | tee "$RUNNER_TEMP/logs/4-apk.txt"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: saqr-apk
+          path: dist/*.apk
+
+      - name: No signing key
+        if: startsWith(github.ref, 'refs/tags/v') && steps.collect.outputs.signed != 'true'
+        run: |
+          echo "::error::Add the SAQR_SIGNING_KEY repository secret, then build the tag again: an unsigned APK can't be installed."
+          exit 1
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v') && steps.collect.outputs.signed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/saqr.apk --clobber
+          else
+            printf '%s\n' "صقر (Saqr) $GITHUB_REF_NAME" "" \
+              "**التثبيت:** نزّل \`saqr.apk\` على جوالك وافتحه. **Install:** download \`saqr.apk\` on your phone and open it." "" \
+              "Based on [Buddy](https://github.com/ghorbelhamdi/buddy-android) (Apache-2.0)." > notes.md
+            gh release create "$GITHUB_REF_NAME" dist/saqr.apk --title "صقر Saqr $GITHUB_REF_NAME" --notes-file notes.md
+          fi
+
+      # The logs and the outcome, on the build-logs branch, so they can be read with git alone
+      - name: Save the build report
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs" && cd "$RUNNER_TEMP/logs"
+          for f in *.txt; do [[ -f $f ]] && tail -c 300000 "$f" > "$f.cut" && mv "$f.cut" "$f"; done
+          printf 'ref=%s\nsha=%s\nstatus=%s\nrun=%s/%s/actions/runs/%s\n' \
+            "$GITHUB_REF" "$GITHUB_SHA" "$STATUS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > status.txt
+          git init -q -b build-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Build report: $GITHUB_REF_NAME $STATUS"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:build-logs
