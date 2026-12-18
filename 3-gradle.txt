@@ -1,0 +1,102 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.builtInKotlin=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+WARNING: The option setting 'android.useAndroidX=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preGithubReleaseBuild UP-TO-DATE
+> Task :app:mergeGithubReleaseJniLibFolders
+> Task :app:checkGithubReleaseDuplicateClasses
+> Task :app:mergeGithubReleaseNativeLibs
+> Task :app:generateGithubReleaseResources
+
+> Task :app:stripGithubReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroid-shmem.so, libbuddyengine.so, libbuddyopencl.so, libbuddypty.so, libbuddystt.so, libc++_shared.so, libproot-loader.so, libproot.so, libtalloc.so. Run with --info option to learn more.
+
+> Task :app:packageGithubReleaseResources
+> Task :app:processGithubReleaseNavigationResources
+> Task :app:extractGithubReleaseNativeSymbolTables
+> Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileGithubRelease
+> Task :app:checkGithubReleaseAarMetadata
+> Task :app:mapGithubReleaseSourceSetPaths
+> Task :app:compileGithubReleaseNavigationResources
+> Task :app:parseGithubReleaseLocalResources
+> Task :app:createGithubReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksGithubRelease
+
+> Task :app:processGithubReleaseMainManifest
+/home/runner/work/saqr-android./saqr-android./app/src/main/AndroidManifest.xml:66:9-41 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+
+> Task :app:processGithubReleaseManifest
+> Task :app:desugarGithubReleaseFileDependencies
+> Task :app:mergeGithubReleaseStartupProfile
+> Task :app:processGithubReleaseManifestForPackage
+> Task :app:mergeGithubReleaseArtProfile
+> Task :app:generateGithubReleaseAssets UP-TO-DATE
+> Task :app:mergeExtDexGithubRelease
+> Task :app:generateGithubReleaseRFile
+> Task :app:mergeGithubReleaseResources
+> Task :app:mergeGithubReleaseAssets
+
+> Task :app:compileGithubReleaseJavaWithJavac
+Java compiler version 21 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+Add android.sync.suppressAgpWarnings=JAVA_COMPILE_DEPRECATED_SOURCE_TARGET to the gradle.properties file to suppress this warning.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/saqr-android./saqr-android./third_party/jlatexmath/java/org/scilab/forge/jlatexmath/PredefinedTeXFormulaParser.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+3 warnings
+
+> Task :app:extractProguardFiles
+> Task :app:compressGithubReleaseAssets
+> Task :app:generateGithubReleaseLintVitalReportModel
+> Task :app:processGithubReleaseResources
+> Task :app:dexBuilderGithubRelease
+> Task :app:processGithubReleaseJavaRes NO-SOURCE
+> Task :app:mergeGithubReleaseGlobalSynthetics
+> Task :app:mergeGithubReleaseJavaResource
+> Task :app:optimizeGithubReleaseResources
+> Task :app:validateSigningGithubRelease
+> Task :app:writeGithubReleaseAppMetadata
+> Task :app:writeGithubReleaseSigningConfigVersions
+> Task :app:mergeDexGithubRelease
+> Task :app:compileGithubReleaseArtProfile
+> Task :app:lintVitalAnalyzeGithubRelease
+> Task :app:lintVitalReportGithubRelease
+> Task :app:lintVitalGithubRelease
+> Task :app:packageGithubRelease
+> Task :app:createGithubReleaseApkListingFileRedirect
+> Task :app:assembleGithubRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797552494884.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/saqr-android./saqr-android./build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 44s
+44 actionable tasks: 44 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.0/userguide/configuration_cache_enabling.html

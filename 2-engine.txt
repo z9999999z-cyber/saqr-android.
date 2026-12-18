@@ -1,0 +1,9 @@
+app/src/github/jniLibs/arm64-v8a/libbuddyengine.so 2175448
+app/src/github/jniLibs/arm64-v8a/libc++_shared.so 1292440
+app/src/github/assets/buddy-engine/licenses/engine.txt 11358
+app/src/github/assets/buddy-engine/licenses/json-MIT.txt 1075
+app/src/github/assets/buddy-engine/licenses/httplib-MIT.txt 1074
+app/src/github/assets/buddy-engine/licenses/ggml-MIT.txt 1078
+app/src/github/assets/buddy-engine/licenses/hexagon-qwen4-MIT.txt 1077
+app/src/github/assets/buddy-engine/licenses/LICENSE-libcxx-LLVM.TXT 16703
+app/src/github/assets/buddy-engine/licenses/libc++-termux-copyright 101

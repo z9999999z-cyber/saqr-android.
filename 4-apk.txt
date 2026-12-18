@@ -1,0 +1,2 @@
+total 9980
+-rw-r--r-- 1 runner runner 10217081 Dec 18 00:08 saqr.apk
