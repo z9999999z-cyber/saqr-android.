@@ -1,8 +1,9 @@
 name: Build Saqr
 
 # Builds صقر (Saqr), a renamed copy of Buddy (github.com/ghorbelhamdi/buddy-android, Apache-2.0).
-# Every push to main builds the APK (unsigned unless the SAQR_SIGNING_KEY secret is set);
-# a v* tag builds the signed saqr.apk and attaches it to a GitHub release, which the app updates itself from.
+# Every push to main (or a v* tag) builds the APK. With the SAQR_SIGNING_KEY secret set, the signed saqr.apk is
+# published as the release v<VERSION> (the version in BuildInfo.java), which the app updates itself from; a release
+# that already exists gets the new APK. Without the secret the APK is unsigned: a build check only.
 
 on:
   push:
@@ -92,17 +93,18 @@ jobs:
           exit 1
 
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v') && steps.collect.outputs.signed == 'true'
+        if: steps.collect.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/saqr.apk --clobber
+          tag=v$(sed -n 's/.*VERSION = "\(.*\)";/\1/p' app/src/main/java/app/buddy/assistant/BuildInfo.java)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/saqr.apk --clobber
           else
-            printf '%s\n' "صقر (Saqr) $GITHUB_REF_NAME" "" \
+            printf '%s\n' "صقر (Saqr) $tag" "" \
               "**التثبيت:** نزّل \`saqr.apk\` على جوالك وافتحه. **Install:** download \`saqr.apk\` on your phone and open it." "" \
               "Based on [Buddy](https://github.com/ghorbelhamdi/buddy-android) (Apache-2.0)." > notes.md
-            gh release create "$GITHUB_REF_NAME" dist/saqr.apk --title "صقر Saqr $GITHUB_REF_NAME" --notes-file notes.md
+            gh release create "$tag" dist/saqr.apk --target "$GITHUB_SHA" --title "صقر Saqr $tag" --notes-file notes.md
           fi
 
       # The logs and the outcome, on the build-logs branch, so they can be read with git alone

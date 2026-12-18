@@ -16,9 +16,9 @@
 
 ## البناء · Building
 
-كل دفعة إلى `main` تبني التطبيق على GitHub Actions. ووسم `v*` يبني `saqr.apk` موقّعاً وينشره كإصدار، والتطبيق يحدّث نفسه من إصدارات هذا المستودع. التوقيع يحتاج السر `SAQR_SIGNING_KEY` في إعدادات المستودع.
+كل دفعة إلى `main` تبني التطبيق على GitHub Actions. ومع مفتاح التوقيع ينشر `saqr.apk` موقّعاً كإصدار، والتطبيق يحدّث نفسه من إصدارات هذا المستودع. التوقيع يحتاج السر `SAQR_SIGNING_KEY` في إعدادات المستودع.
 
-Every push to `main` builds the app on GitHub Actions; a `v*` tag builds a signed `saqr.apk` and publishes it as a release, which the app updates itself from. Signing needs the `SAQR_SIGNING_KEY` repository secret (`password:keystore-in-base64`).
+Every push to `main` builds the app on GitHub Actions; with the signing key set, it also publishes the signed `saqr.apk` as the release `v<version>`, which the app updates itself from. Signing needs the `SAQR_SIGNING_KEY` repository secret (`password:keystore-in-base64`).
 
 ## المصدر والرخصة · Origin and license
 
